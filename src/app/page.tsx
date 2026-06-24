@@ -179,7 +179,7 @@ const features = [
     icon: "🔍",
     title: "Smart Search",
     description:
-      "Filter doctors by specialty, city, or price to find your perfect match.",
+      "Filter doctors by speciality, city, or price to find your perfect match.",
   },
   {
     icon: "📅",

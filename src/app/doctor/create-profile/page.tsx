@@ -18,7 +18,7 @@ import { api } from "@/lib/api";
 export default function CreateDoctorProfilePage() {
   const router = useRouter();
 
-  const [specialty, setSpecialty] = useState("");
+  const [speciality, setSpeciality] = useState("");
   const [bio, setBio] = useState("");
   const [clinicAddress, setClinicAddress] = useState("");
   const [city, setCity] = useState("");
@@ -50,7 +50,7 @@ export default function CreateDoctorProfilePage() {
 
   const validateForm = () => {
     const errors: Record<string, string> = {};
-    if (!specialty.trim()) errors.specialty = "Specialty is required";
+    if (!speciality.trim()) errors.speciality = "Speciality is required";
     if (!city.trim()) errors.city = "City is required";
     if (!clinicAddress.trim())
       errors.clinicAddress = "Clinic address is required";
@@ -69,7 +69,7 @@ export default function CreateDoctorProfilePage() {
 
     try {
       const res = await api.post("/doctors", {
-        specialty,
+        speciality,
         bio,
         clinicAddress,
         city,
@@ -87,12 +87,12 @@ export default function CreateDoctorProfilePage() {
 
   const formFields = [
     {
-      id: "specialty",
-      label: "Specialty",
+      id: "speciality",
+      label: "Speciality",
       icon: Stethoscope,
       placeholder: "e.g., Cardiologist, Dermatologist",
-      value: specialty,
-      setter: setSpecialty,
+      value: speciality,
+      setter: setSpeciality,
       type: "text",
     },
     {
