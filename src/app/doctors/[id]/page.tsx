@@ -6,7 +6,6 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  
   Calendar,
   Clock,
   MapPin,
@@ -50,16 +49,14 @@ export default function DoctorDetailsPage() {
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
   const [isBooking, setIsBooking] = useState(false);
   const [userRole, setUserRole] = useState<string | null>(null);
-  const [reviews, setReviews] = useState<any[]>([])
-  const [avgRating, setAvgRating] = useState(0)
-  const [totalReviews, setTotalReviews] = useState(0)
+  const [reviews, setReviews] = useState<any[]>([]);
+  const [avgRating, setAvgRating] = useState(0);
+  const [totalReviews, setTotalReviews] = useState(0);
   const [userReview, setUserReview] = useState<any>(null);
   const [showReviewForm, setShowReviewForm] = useState(false);
-  const [rating, setRating] = useState(5)
-  const [comment, setComment] = useState("")
-  const [submitting, setSubmitting] = useState(false)
-  
-
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const fetchDoctor = async () => {
@@ -88,7 +85,7 @@ export default function DoctorDetailsPage() {
         try {
           const res = await api.get(`/reviews/doctor/${id}`);
           setReviews(res.data.reviews);
-          setAvgRating(res.data.setAvgRating);
+          setAvgRating(res.data.averageRating);
           setTotalReviews(res.data.totalReviews);
         } catch (err) {
           console.error(err);
@@ -113,23 +110,22 @@ export default function DoctorDetailsPage() {
   const handleSubmitReview = async () => {
     setSubmitting(true);
     try {
-      await api.post("/reviews", { doctorId: id, rating, comment })
+      await api.post("/reviews", { doctorId: id, rating, comment });
       //refresh review
-      const res = await api.get(`/reviews/doctor/${id}`)
-      setReviews(res.data.reviews)
-      setAvgRating(res.data.averageRating)
-      setTotalReviews(res.data.totalReviews)
-      setShowReviewForm(false)
-      setRating(5)
-      setComment("")
-
+      const res = await api.get(`/reviews/doctor/${id}`);
+      setReviews(res.data.reviews);
+      setAvgRating(res.data.averageRating);
+      setTotalReviews(res.data.totalReviews);
+      setShowReviewForm(false);
+      setRating(5);
+      setComment("");
     } catch (err: any) {
-      alert(err?.response?.data?.message||"failed to submit review")
+      alert(err?.response?.data?.message || "failed to submit review");
     } finally {
-      setSubmitting(false)
+      setSubmitting(false);
     }
-  }
- 
+  };
+
   const handleBook = async (slot: Slot) => {
     if (!userRole) {
       router.push("/login");
@@ -272,7 +268,11 @@ export default function DoctorDetailsPage() {
 
             {bookingMessage && (
               <div
-                className={`mb-6 rounded-xl p-4 ${bookingMessage.includes("success") ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}
+                className={`mb-6 rounded-xl p-4 ${
+                  bookingMessage.includes("success")
+                    ? "bg-green-50 text-green-700"
+                    : "bg-red-50 text-red-700"
+                }`}
               >
                 {bookingMessage}
               </div>
@@ -366,7 +366,11 @@ export default function DoctorDetailsPage() {
                     {[1, 2, 3, 4, 5].map((star) => (
                       <Star
                         key={star}
-                        className={`h-5 w-5 ${star <= avgRating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
+                        className={`h-5 w-5 ${
+                          star <= avgRating
+                            ? "fill-yellow-400 text-yellow-400"
+                            : "text-gray-300"
+                        }`}
                       />
                     ))}
                     <span className="ml-2 text-sm text-gray-600">
@@ -392,7 +396,11 @@ export default function DoctorDetailsPage() {
                   {[1, 2, 3, 4, 5].map((r) => (
                     <button key={r} onClick={() => setRating(r)}>
                       <Star
-                        className={`h-6 w-6 ${r <= rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
+                        className={`h-6 w-6 ${
+                          r <= rating
+                            ? "fill-yellow-400 text-yellow-400"
+                            : "text-gray-300"
+                        }`}
                       />
                     </button>
                   ))}
@@ -442,7 +450,11 @@ export default function DoctorDetailsPage() {
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star
                             key={star}
-                            className={`h-4 w-4 ${star <= review.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
+                            className={`h-4 w-4 ${
+                              star <= review.rating
+                                ? "fill-yellow-400 text-yellow-400"
+                                : "text-gray-300"
+                            }`}
                           />
                         ))}
                       </div>
